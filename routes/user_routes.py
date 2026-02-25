@@ -1,20 +1,16 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from schemas.user_schema import UserCreate, UserResponse
 from database.database import get_db
+from services.user_service import create_user_service, get_all_users_service
 from schemas.user_schema import UserCreate, UserResponse
-from services import user_service
+from typing import List
 
-router = APIRouter(prefix="/users", tags=["Users"])
+router = APIRouter()
 
-@router.post("/", response_model=UserResponse)
-def create_user(user: UserCreate, db: Session = Depends(get_db)):
-    return user_service.create_user(db, user.name, user.email)
+@router.post("/users/", response_model=UserResponse)
+def create_user_route(user: UserCreate, db: Session = Depends(get_db)):
+    return create_user_service(db, user)
 
-@router.get("/", response_model=list[UserResponse])
-def list_users(db: Session = Depends(get_db)):
-    return user_service.list_users(db)
-
-@router.get("/{user_id}", response_model=UserResponse)
-def get_user(user_id: int, db: Session = Depends(get_db)):
-    return user_service.get_user(db, user_id)
+@router.get("/users/", response_model=List[UserResponse])
+def get_all_users_route(db: Session = Depends(get_db)):
+    return get_all_users_service(db)

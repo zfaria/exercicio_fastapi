@@ -1,40 +1,44 @@
-# FastAPI User Management API
+API REST desenvolvida com FastAPI para gerenciamento de usuários, utilizando arquitetura em camadas e banco de dados MySQL com SQLAlchemy.
 
-API REST desenvolvida com FastAPI para cadastro de usuários, aplicando
-boas práticas de arquitetura backend, validação e regras de negócio.
+## 🚀 Tecnologias Utilizadas
 
-## 🚀 Tecnologias
-- Python 3.10+
+- Python 3.10
 - FastAPI
-- Pydantic
-- SQLAlchemy
-- SQLite
-- Pytest
+- SQLAlchemy (ORM)
+- MySQL
+- PyMySQL
+- Docker
+- Docker Compose
 
-## 🧠 Arquitetura
-O projeto segue separação clara de responsabilidades:
+---
 
-- **Routes**: recebem as requisições HTTP
-- **Schemas**: validam os dados de entrada e saída
-- **Services**: aplicam regras de negócio
-- **Repositories**: acessam o banco de dados
-- **Database**: configuração e modelos
+## 🏗 Arquitetura do Projeto
 
-Essa separação permite:
-- fácil manutenção
-- testes isolados
-- mudanças internas sem quebrar o contrato da API
+O projeto foi estruturado seguindo boas práticas de separação de responsabilidades:
 
-## 📌 Funcionalidades
+- **routes/** → Camada de endpoints (HTTP)
+- **services/** → Regras de negócio
+- **repositories/** → Acesso ao banco de dados
+- **schemas/** → Modelos Pydantic (validação de dados)
+- **models/** → Modelos SQLAlchemy (entidades do banco)
+- **database/** → Configuração da conexão com o banco
+
+Essa separação facilita manutenção, testes e escalabilidade.
+
+---
+
+## ⚙️ Funcionalidades
+
 - Criar usuário
-- Validação automática de dados
-- Regra de negócio para evitar e-mails duplicados
-- Testes automatizados dos endpoints
+- Validação de dados com Pydantic
+- Persistência em banco MySQL
+- Tratamento de erros de integridade (ex: email duplicado)
 
-## ▶️ Como rodar o projeto
+---
+
+## 🐳 Execução com Docker
+
+Para subir o projeto:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --reload
+docker compose up --build

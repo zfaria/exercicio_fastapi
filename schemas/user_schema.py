@@ -1,13 +1,17 @@
 from pydantic import BaseModel, EmailStr
+from pydantic import ConfigDict
+
 
 class UserCreate(BaseModel):
     name: str
     email: EmailStr
+    password: str
+
 
 class UserResponse(BaseModel):
     id: int
     name: str
     email: EmailStr
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
+
